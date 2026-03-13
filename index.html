@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Argen Monitor</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+
+  <!-- NAV TABS -->
+  <nav class="tab-bar">
+    <div class="tab-bar-inner">
+      <span class="brand">Argen Monitor</span>
+      <div class="tabs">
+        <button class="tab is-active" data-tab="inicio">Inicio</button>
+        <button class="tab" data-tab="legisladores">Legisladores</button>
+        <button class="tab" data-tab="bloques">Bloques</button>
+        <button class="tab" data-tab="votaciones">Votaciones</button>
+        <button class="tab" data-tab="declaraciones">Declaraciones</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="shell">
+
+    <!-- TAB 1: INICIO -->
+    <section class="view" id="viewInicio">
+      <div class="search-hero">
+        <h1>Busca un legislador</h1>
+        <p class="subtitle">Nombre, provincia o bloque</p>
+        <input id="heroSearch" type="search" class="search-big" placeholder="Ej: Espert, Cordoba, UCR...">
+        <div id="heroResults" class="hero-results"></div>
+      </div>
+
+      <section class="section">
+        <h2 class="section-title">Ultimas votaciones</h2>
+        <div id="recentVotes" class="vote-cards"></div>
+      </section>
+
+    </section>
+
+    <!-- TAB 2: LEGISLADORES -->
+    <section class="view hidden" id="viewLegisladores">
+      <div class="filters-bar">
+        <input id="legSearch" type="search" class="filter-input" placeholder="Buscar legislador...">
+        <select id="legChamber" class="filter-select">
+          <option value="all">Todas las camaras</option>
+        </select>
+        <select id="legBloc" class="filter-select">
+          <option value="all">Todos los bloques</option>
+        </select>
+        <select id="legProvince" class="filter-select">
+          <option value="all">Todas las provincias</option>
+        </select>
+      </div>
+      <p id="legCount" class="result-count"></p>
+      <div class="table-wrap">
+        <table class="leg-table" id="legTable">
+          <thead>
+            <tr>
+              <th></th>
+              <th data-sort="name" class="sortable">Nombre</th>
+              <th data-sort="bloc" class="sortable">Bloque</th>
+              <th data-sort="province" class="sortable">Provincia</th>
+              <th data-sort="chamber" class="sortable">Camara</th>
+              <th data-sort="attendance" class="sortable">Asistencia</th>
+              <th data-sort="govAlignment" class="sortable">Alineamiento gob.</th>
+            </tr>
+          </thead>
+          <tbody id="legBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TAB 3: BLOQUES -->
+    <section class="view hidden" id="viewBloques">
+      <div class="bloques-controls">
+        <select id="mapChamber" class="filter-select">
+          <option value="all">Ambas camaras</option>
+          <option value="Diputados">Diputados</option>
+          <option value="Senado">Senado</option>
+        </select>
+      </div>
+
+      <!-- Barras horizontales de alineamiento por bloque -->
+      <section class="section">
+        <h2 class="section-title">Alineamiento con el Ejecutivo por bloque</h2>
+        <div id="blocBars" class="bloc-bars"></div>
+      </section>
+
+      <!-- Bubble chart: asistencia vs alineamiento, 1 burbuja por bloque -->
+      <section class="section">
+        <h2 class="section-title">Mapa de bloques: asistencia vs alineamiento</h2>
+        <p class="result-count">Cada burbuja es un bloque. Tamano = cantidad de miembros. Eje X = asistencia promedio. Eje Y = alineamiento con gobierno.</p>
+        <div class="bubble-wrap">
+          <div class="bubble-y-label">Alineamiento gob. →</div>
+          <div id="bubbleChart" class="bubble-chart"></div>
+          <div class="bubble-x-label">Asistencia promedio →</div>
+        </div>
+      </section>
+
+      <!-- Integrantes del bloque clickeado -->
+      <div id="blocMembers"></div>
+    </section>
+
+    <!-- TAB 4: DECLARACIONES -->
+    <section class="view hidden" id="viewDeclaraciones">
+      <div class="filters-bar">
+        <input id="declSearch" type="search" class="filter-input" placeholder="Buscar por legislador o contenido...">
+        <select id="declBloc" class="filter-select">
+          <option value="all">Todos los bloques</option>
+        </select>
+        <select id="declType" class="filter-select">
+          <option value="all">Todos los tipos</option>
+          <option value="Tweet">Tweet</option>
+          <option value="Declaracion">Declaracion</option>
+          <option value="Entrevista">Entrevista</option>
+        </select>
+      </div>
+      <p id="declCount" class="result-count"></p>
+      <div id="declFeed" class="decl-feed"></div>
+    </section>
+
+    <!-- TAB 5: VOTACIONES -->
+    <section class="view hidden" id="viewVotaciones">
+      <div class="votaciones-layout">
+        <aside class="votaciones-sidebar">
+          <h2 class="section-title">Temas tratados</h2>
+          <div id="issueList" class="issue-list"></div>
+        </aside>
+        <div class="votaciones-main" id="votacionesMain">
+          <div class="empty-state">Selecciona un tema para ver el detalle de las votaciones.</div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MODAL PERFIL LEGISLADOR -->
+  <div id="profileModal" class="modal-overlay hidden">
+    <div class="modal">
+      <button class="modal-close" id="modalClose">&times;</button>
+      <div id="profileContent"></div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>Argen Monitor — Prototipo de transparencia legislativa. Datos de ejemplo sobre estructura real.</p>
+      <div class="footer-links">
+        <a href="https://www.hcdn.gob.ar/diputados/" target="_blank" rel="noreferrer">HCDN Nomina</a>
+        <a href="https://votaciones.hcdn.gob.ar/" target="_blank" rel="noreferrer">HCDN Votaciones</a>
+        <a href="https://www.senado.gob.ar/senadores/listados/agrupados-por-bloques" target="_blank" rel="noreferrer">Senado Bloques</a>
+        <a href="https://www2.hcdn.gob.ar/secparl/dclp/asistencia.html" target="_blank" rel="noreferrer">HCDN Asistencia</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
